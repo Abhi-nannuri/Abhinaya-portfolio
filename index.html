@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhinaya | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --ink:#081527;
+    --ink-soft:#0F2544;
+    --ink-softer:#173058;
+    --accent:#12B5A6;
+    --accent-light:#3FE0C8;
+    --violet:#7C6CF6;
+    --gold:#F5B942;
+    --bg:#EEF2F8;
+    --surface:#FFFFFF;
+    --text:#1B2536;
+    --text-muted:#5B6B82;
+    --border:#E3E8F0;
+    --shadow:0 4px 20px rgba(8,21,39,.06);
+    --shadow-hover:0 18px 40px rgba(8,21,39,.14);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+::selection{
+    background:var(--accent);
+    color:white;
+}
+
+::-webkit-scrollbar{
+    width:10px;
+}
+::-webkit-scrollbar-track{
+    background:var(--bg);
+}
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(var(--accent),var(--violet));
+    border-radius:10px;
+}
+
+body{
+    background:
+        radial-gradient(circle at 100% 0%, rgba(124,108,246,.06) 0%, transparent 40%),
+        radial-gradient(circle at 0% 40%, rgba(18,181,166,.07) 0%, transparent 35%),
+        var(--bg);
+    color:var(--text);
+    font-family:'Inter',Helvetica,Arial,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3{
+    font-family:'Space Grotesk',Arial,sans-serif;
+}
+
+/* ---------- Header ---------- */
+
+header{
+    background:linear-gradient(160deg,var(--ink) 0%,var(--ink-soft) 55%,var(--ink-softer) 100%);
+    color:white;
+    padding:100px 40px 90px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+}
+
+header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-2;
+    background-image:radial-gradient(rgba(255,255,255,.09) 1.5px, transparent 1.5px);
+    background-size:26px 26px;
+    mask-image:radial-gradient(circle at 50% 40%, black 0%, transparent 75%);
+}
+
+header::after{
+    content:"";
+    position:absolute;
+    top:-120px;
+    right:-100px;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(18,181,166,.35) 0%, transparent 70%);
+    z-index:-1;
+    animation:drift 9s ease-in-out infinite alternate;
+}
+
+@keyframes drift{
+    from{transform:translate(0,0);}
+    to{transform:translate(-30px,30px);}
+}
+
+header h1{
+    font-size:52px;
+    font-weight:700;
+    letter-spacing:-1px;
+    background:linear-gradient(100deg,#FFFFFF 30%,var(--accent-light) 65%,var(--violet) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+header p{
+    margin-top:16px;
+    font-weight:500;
+    color:#B9C6DD;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    font-size:13.5px;
+}
+
+header p::before,header p::after{
+    content:"—";
+    color:var(--accent);
+    margin:0 12px;
+    opacity:.6;
+}
+
+/* ---------- Nav ---------- */
+
+nav{
+    background:rgba(15,37,68,.92);
+    backdrop-filter:blur(10px);
+    text-align:center;
+    padding:16px;
+    position:sticky;
+    top:0;
+    z-index:10;
+    box-shadow:0 2px 20px rgba(0,0,0,.2);
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+nav a{
+    position:relative;
+    color:#C9D5E8;
+    text-decoration:none;
+    margin:0 22px;
+    font-size:14.5px;
+    font-weight:500;
+    letter-spacing:.4px;
+    padding-bottom:6px;
+    transition:color .2s ease;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:0;
+    width:0;
+    height:2px;
+    background:linear-gradient(90deg,var(--accent),var(--violet));
+    transition:width .25s ease, left .25s ease;
+    border-radius:2px;
+}
+
+nav a:hover{
+    color:white;
+}
+
+nav a:hover::after{
+    width:100%;
+    left:0;
+}
+
+/* ---------- Sections & cards ---------- */
+
+section{
+    width:85%;
+    max-width:920px;
+    margin:auto;
+    padding:45px 0;
+}
+
+h2{
+    color:var(--ink);
+    margin-bottom:24px;
+    font-size:27px;
+    font-weight:700;
+    position:relative;
+    padding-left:18px;
+    letter-spacing:-.3px;
+}
+
+h2::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:3px;
+    bottom:3px;
+    width:5px;
+    border-radius:3px;
+    background:linear-gradient(180deg,var(--accent),var(--violet));
+}
+
+.about,.skills,.projects,.education,.certifications,.contact,.research{
+    background:var(--surface);
+    padding:38px 42px;
+    margin-bottom:30px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+    transition:box-shadow .3s ease, transform .3s ease, border-color .3s ease;
+}
+
+.about::before,.skills::before,.projects::before,.education::before,.certifications::before,.contact::before,.research::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--violet),var(--gold));
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .4s ease;
+}
+
+.about:hover,.skills:hover,.projects:hover,.education:hover,.certifications:hover,.contact:hover,.research:hover{
+    box-shadow:var(--shadow-hover);
+    transform:translateY(-4px);
+    border-color:transparent;
+}
+
+.about:hover::before,.skills:hover::before,.projects:hover::before,.education:hover::before,.certifications:hover::before,.contact:hover::before,.research:hover::before{
+    transform:scaleX(1);
+}
+
+.about h3{
+    color:var(--accent);
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:16px;
+}
+
+.about p{
+    color:var(--text-muted);
+    font-size:15.5px;
+}
+
+/* ---------- Skills ---------- */
+
+.skills ul{
+    display:flex;
+    flex-wrap:wrap;
+    list-style:none;
+    gap:12px;
+}
+
+.skills li{
+    position:relative;
+    background:rgba(18,181,166,.06);
+    color:var(--ink);
+    border:1px solid rgba(18,181,166,.25);
+    padding:10px 20px 10px 32px;
+    border-radius:25px;
+    font-size:14px;
+    font-weight:500;
+    transition:background .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.skills li::before{
+    content:"";
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--accent);
+    transition:background .25s ease;
+}
+
+.skills li:hover{
+    background:linear-gradient(135deg,var(--accent),var(--violet));
+    color:white;
+    border-color:transparent;
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px rgba(18,181,166,.3);
+}
+
+.skills li:hover::before{
+    background:white;
+}
+
+/* ---------- Projects ---------- */
+
+.project{
+    margin-bottom:25px;
+    padding:0 0 25px 20px;
+    border-left:2px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+
+.project:last-child{
+    margin-bottom:0;
+    padding-bottom:0;
+    border-bottom:none;
+}
+
+.project h3{
+    color:var(--ink);
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+/* ---------- Education / Contact text ---------- */
+
+.education p,.contact p{
+    color:var(--text-muted);
+    font-size:15.5px;
+    margin-bottom:8px;
+}
+
+.contact p{
+    padding-left:22px;
+    position:relative;
+}
+
+.contact p::before{
+    content:"▸";
+    position:absolute;
+    left:0;
+    color:var(--accent);
+    font-weight:700;
+}
+
+/* ---------- Certifications ---------- */
+
+.certifications .certificate{
+    padding:20px 0 20px 26px;
+    border-bottom:1px solid var(--border);
+    position:relative;
+    counter-increment:cert;
+}
+
+.certifications{
+    counter-reset:cert;
+}
+
+.certifications .certificate::before{
+    content:counter(cert,decimal-leading-zero);
+    position:absolute;
+    left:0;
+    top:20px;
+    font-family:'Space Grotesk',Arial,sans-serif;
+    font-size:12px;
+    font-weight:700;
+    color:var(--accent);
+    letter-spacing:.5px;
+}
+
+.certifications .certificate:last-child{
+    border-bottom:none;
+    padding-bottom:0;
+}
+
+.certifications .certificate h3{
+    color:var(--ink);
+    font-size:17px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.certifications .certificate p{
+    color:var(--text-muted);
+    font-size:14.5px;
+    margin-bottom:2px;
+}
+
+.certifications .certificate strong{
+    color:var(--text);
+}
+
+/* ---------- Research Proposal ---------- */
+
+.research-tag{
+    display:inline-block;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--violet);
+    background:rgba(124,108,246,.08);
+    border:1px solid rgba(124,108,246,.3);
+    padding:5px 14px;
+    border-radius:20px;
+    margin-bottom:14px;
+}
+
+.research h3{
+    color:var(--ink);
+    font-size:20px;
+    font-weight:600;
+    line-height:1.4;
+    margin-bottom:22px;
+}
+
+.research-block-label{
+    color:var(--accent);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    margin-top:20px;
+    margin-bottom:8px;
+}
+
+.research p{
+    color:var(--text-muted);
+    font-size:15.5px;
+}
+
+.research-list{
+    list-style:none;
+    margin-top:4px;
+}
+
+.research-list li{
+    color:var(--text-muted);
+    font-size:15.5px;
+    padding-left:22px;
+    position:relative;
+    margin-bottom:8px;
+}
+
+.research-list li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:8px;
+    width:8px;
+    height:8px;
+    border-radius:2px;
+    background:linear-gradient(135deg,var(--accent),var(--violet));
+    transform:rotate(45deg);
+}
+
+.research-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:26px;
+    padding-top:22px;
+    border-top:1px solid var(--border);
+}
+
+.research-meta span{
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--bg);
+    border:1px solid var(--border);
+    padding:7px 14px;
+    border-radius:8px;
+}
+
+/* ---------- Footer ---------- */
+
+footer{
+    background:var(--ink);
+    color:#8FA0BC;
+    text-align:center;
+    padding:28px;
+    font-size:13.5px;
+    letter-spacing:.4px;
+    border-top:1px solid rgba(255,255,255,.06);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width:600px){
+    header{padding:70px 24px 60px;}
+    header h1{font-size:34px;}
+    nav a{margin:0 10px;font-size:13px;}
+    section{width:92%;padding:32px 0;}
+    .about,.skills,.projects,.education,.certifications,.contact,.research{padding:28px 24px;}
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>Abhinaya Nannuri</h1>
+<p>Biotechnology | Molecular Biology | PCR | Drug Development</p>
+</header>
+
+<nav>
+<a href="#about">About Me</a>
+<a href="#skills">Skills</a>
+<a href="#education">Education</a>
+<a href="#certifications">Certifications</a>
+<a href="#research">Research Proposal</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+
+<div class="about">
+<h2>About Me <br></h2>
+<h3>MSc Biotechnology Student</h3>
+
+<p>
+I am currently pursuing a Master of Science (MSc) in Biotechnology with a strong passion for
+exploring the fields of molecular biology, microbiology, genetics, immunology, and biomedical
+research. Throughout my academic journey, I have developed a keen interest in understanding
+biological systems and their applications in healthcare, pharmaceuticals, and biotechnology innovation.
+<br><br>
+
+I am gaining hands-on experience in laboratory techniques such as PCR, gel electrophoresis, DNA isolation,
+microbial culture techniques, media preparation, microscopy, and biochemical analysis. I am also interested
+in learning advanced areas such as genetic engineering, bioinformatics, and industrial biotechnology.
+</p>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<div class="skills">
+
+<h2>Skills</h2>
+
+<ul>
+
+<li>DNA Isolation</li>
+
+<li>Gel Electrophoresis</li>
+
+<li>Spectrophotometry</li>
+
+<li>PCR</li>
+
+<li>ELISA</li>
+
+<li>Research Methodology</li>
+
+<li>Molecular Biology</li>
+
+<li>Drug Development</li>
+
+<li>Bioinformatics</li>
+
+<li>Genetic Engineering</li>
+
+<li>Data Analysis</li>
+
+<li>Industrial Biotechnology</li>
+
+<li>Microbial Culture Techniques</li>
+
+<li>Immunology</li>
+
+<li>Biomedical Research</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<section id="education">
+
+<div class="education">
+
+<h2>Education</h2>
+
+<p>
+Bachelor of Science (Life Sciences)
+</p>
+
+<p>
+Vikrama Simhapuri University
+  <br><br>
+</p>
+
+<p>
+Master's in Biotechnology
+</p>
+
+<p>
+Amity University Bengaluru
+</p>
+
+</div>
+
+</section>
+
+  <section id="certifications">
+
+<div class="certifications">
+
+<h2>Certifications</h2>
+
+<div class="certificate">
+    <h3>Genome Sequencing and Analysis: De Nono Assembly,
+        Quality Control and Troubleshooting
+    </h3>
+    <p><strong>Platform:</strong> GENONE CLUB</p>
+    <p><strong>Completed:</strong> 27th February 2025</p>
+</div>
+
+<div class="certificate">
+    <h3>Web Development</h3>
+    <p><strong>Platform:</strong> IDIGTALPRENEUR PRIVATE LIMITED</p>
+    <p><strong>Completed:</strong> 18th April 2026</p>
+</div>
+
+<div class="certificate">
+    <h3>MASTERCLASS IN DIGITAL MARKETING</h3>
+    <p><strong>Platform:</strong> IDIGTALPRENEUR PRIVATE LIMITED</p>
+    <p><strong>Completed:</strong> 18th April 2026</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="research">
+
+<div class="research">
+
+<h2>Research Proposal</h2>
+
+<span class="research-tag">Proposed Study</span>
+
+<h3>DEVELOPMENT OF A GOLD NANOPARTICLE-BASED PAPER BIOSENSOR FOR THE RAPID COLORIMETRIC DETECTION OF SALMONELLA IN FOOD SAMPLES</h3>
+
+<p class="research-block-label">Objective</p>
+<p>
+This research focuses on developing a gold nanoparticle (AuNP)-based paper biosensor for the rapid and colorimetric detection of
+Salmonella in food samples. The biosensor uses Salmonella-specific aptamers or antibodies attached to gold nanoparticles to produce
+a visible color change when the target bacteria are present. Compared to conventional methods such as PCR and ELISA, this approach is 
+faster, simpler, and more cost-effective. The paper-based sensor is portable, easy to use, and suitable for on-site food safety testing 
+without requiring sophisticated laboratory equipment. The proposed biosensor aims to provide highly sensitive and specific 
+detection, improving food safety and reducing the risk of foodborne diseases.
+</p>
+
+<p class="research-block-label">Methodology</p>
+<ul class="research-list">
+<li>Synthesize AuNPs: Prepare gold nanoparticles using the Turkevich method.</li>
+<li>Functionalize AuNPs: Attach Salmonella-specific antibodies or aptamers to the nanoparticles.</li>
+<li>Prepare Paper Strip: Assemble the lateral flow paper biosensor.</li>
+<li>Test Food Sample: Apply the prepared food sample to the paper strip.</li>
+<li>Observe Results: A visible color change or test line indicates the presence of Salmonella</li>
+</ul>
+
+<p class="research-block-label">Expected Outcomes</p>
+<p>
+A validated, cost-effective multiplex PCR panel that reduces diagnostic turnaround time, supports
+antibiotic stewardship, and can be adapted for use in clinical microbiology laboratories.
+</p>
+
+<div class="research-meta">
+<span>Duration: The proposed research will be completed over 9 months. The first month is for literature 
+    review and planning, followed by sample collection in months 2–4. Biosensor development and validation
+    will be carried out during months 5–7, data analysis in month 8, and thesis writing and submission in month 9s</span>
+    
+<span>Focus Area: The focused area of this research is the development of a nanobiotechnology-based
+    paper biosensor using gold nanoparticles for rapid and visual detection of Salmonella in food
+    samples, with applications in food safety monitoring.</span>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="contact">
+
+<div class="contact">
+
+<h2>Contact</h2>
+
+<p>Email : abhinayanannurii@gmail.com</p>
+
+<p>Phone : +91 7671015708</p>
+
+<p>GitHub : github.com/Abhi-nannuri</p>
+
+<p>LinkedIn : linkedin.com/in/Sri Abhinaya Nannuri</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Abhinaya Nannuri | All Rights Reserved</p>
+
+</footer>
+
+</body>
+</html>
